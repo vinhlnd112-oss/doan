@@ -1,0 +1,4023 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDURE PARFUMS — Nghệ Thuật Mùi Hương Tối Giản</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Tiêu đề thanh lịch) & Be Vietnam Pro (Nội dung tiếng Việt chuẩn dấu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bộ Icon Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. BIẾN CSS & THIẾT LẬP CƠ BẢN (DESIGN TOKENS & RESET)
+       ========================================================================== */
+    :root {
+      /* Bảng màu tối giản: Nền trắng sạch, nhấn xanh rêu trầm & đen mực */
+      --color-bg: #ffffff;
+      --color-bg-soft: #f9faf9;
+      --color-bg-muted: #f2f4f2;
+      --color-surface: #ffffff;
+
+      --color-accent: #2f4538;
+      --color-accent-hover: #3d5a47;
+      --color-accent-light: #ebf0ed;
+
+      --color-dark: #111111;
+      --color-dark-hover: #2a2a2a;
+
+      --color-text: #161616;
+      --color-text-secondary: #555555;
+      --color-text-muted: #767b77;
+
+      --color-border: #e5e8e5;
+      --color-border-strong: #cfd5cf;
+
+      --color-star: #c99a45;
+      --color-danger: #b83b3b;
+      --color-danger-bg: #fdf2f2;
+      --color-success: #26593d;
+      --color-success-bg: #edf6f0;
+
+      /* Typography */
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Bo góc, đổ bóng & chuyển động */
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 10px 28px rgba(17, 17, 17, 0.08);
+      --shadow-lg: 0 20px 50px rgba(17, 17, 17, 0.14);
+
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Bố cục */
+      --container-max: 1240px;
+      --header-height: 76px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. HỆ THỐNG NÚT BẤM & THÀNH PHẦN DÙNG CHUNG (BUTTONS & SHARED UI)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      box-shadow: 0 6px 18px rgba(47, 69, 56, 0.22);
+    }
+
+    .btn-dark {
+      background-color: var(--color-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background-color: var(--color-dark-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-dark);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-dark);
+      background-color: var(--color-bg-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Khung fallback SVG tinh tế nếu ảnh mạng gặp lỗi */
+    .img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #f5f7f5 0%, #e7ece8 100%);
+      color: var(--color-accent);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .img-fallback.is-visible {
+      display: flex;
+    }
+
+    .img-fallback svg {
+      width: 64px;
+      height: 86px;
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    .img-fallback-brand {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .img-fallback-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. HEADER CỐ ĐỊNH (STICKY HEADER & MOBILE MENU)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow var(--transition-fast);
+    }
+
+    .site-header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Logo thương hiệu */
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-main {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--color-dark);
+    }
+
+    .brand-logo-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-top: 3px;
+    }
+
+    /* Menu danh mục desktop */
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cat-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .nav-cat-btn:hover {
+      color: var(--color-dark);
+      background-color: var(--color-bg-soft);
+    }
+
+    .nav-cat-btn.active {
+      color: var(--color-accent);
+      background-color: var(--color-accent-light);
+      font-weight: 600;
+    }
+
+    /* Khu vực tìm kiếm & giỏ hàng */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-end;
+      max-width: 390px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 34px 0 36px;
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--color-dark);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--color-bg-muted);
+      color: var(--color-dark);
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-dark);
+      flex-shrink: 0;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.28);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    /* Thanh tìm kiếm & menu mở rộng trên mobile */
+    .mobile-drawer-nav {
+      display: none;
+      border-top: 1px solid var(--color-border);
+      background-color: #ffffff;
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-drawer-nav.open {
+      display: block;
+    }
+
+    .mobile-search-wrap {
+      margin-bottom: 14px;
+    }
+
+    .mobile-search-wrap .search-box {
+      max-width: 100%;
+    }
+
+    .mobile-cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER (PHẦN MỞ ĐẦU ẤN TƯỢNG)
+       ========================================================================== */
+    .hero-section {
+      background: linear-gradient(180deg, var(--color-bg-soft) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 56px 0 68px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta-group .btn {
+      padding: 14px 28px;
+      font-size: 0.94rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 26px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hero-highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-highlight-item i {
+      width: 18px;
+      height: 18px;
+      color: var(--color-accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-highlight-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.3;
+    }
+
+    .hero-highlight-sub {
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Ảnh nghệ thuật bên phải Hero */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      background-color: var(--color-bg-muted);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      left: -24px;
+      bottom: 28px;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      max-width: 260px;
+    }
+
+    .hero-floating-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hero-floating-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.2;
+    }
+
+    .hero-floating-notes {
+      font-size: 0.78rem;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       5. KHU VỰC DANH SÁCH SẢN PHẨM & BỘ LỌC (CATALOG SECTION)
+       ========================================================================== */
+    .catalog-section {
+      padding: 76px 0 92px;
+      scroll-margin-top: calc(var(--header-height) + 12px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.15;
+    }
+
+    .results-count {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Thanh điều khiển lọc danh mục & sắp xếp */
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 20px;
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      background-color: #ffffff;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-fast);
+    }
+
+    .cat-pill:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .cat-pill.active {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-label {
+      font-size: 0.84rem;
+      color: var(--color-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .sort-select {
+      height: 38px;
+      padding: 0 32px 0 12px;
+      background-color: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-dark);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    /* Thông báo từ khóa tìm kiếm đang áp dụng */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 10px 16px;
+      background-color: var(--color-accent-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--color-accent);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .clear-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    /* Lưới sản phẩm Responsive (4 cột desktop -> 2 cột tablet -> 1 cột mobile nhỏ) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* Thẻ sản phẩm (Product Card) */
+    .product-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-fast);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-strong);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 4.8;
+      background-color: var(--color-bg-soft);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-accent);
+      border: 1px solid rgba(47, 69, 56, 0.12);
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-brand {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+
+    .product-title:hover {
+      color: var(--color-accent);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .stars-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--color-star);
+    }
+
+    .stars-wrap svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    .product-volume-hint {
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .product-actions .btn {
+      padding: 10px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Trạng thái rỗng khi không tìm thấy sản phẩm */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      background-color: var(--color-bg-soft);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 22px;
+    }
+
+    /* ==========================================================================
+       6. MODAL CHI TIẾT SẢN PHẨM & MODAL CHÍNH SÁCH
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(17, 17, 17, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(18px) scale(0.98);
+      transition: transform var(--transition-smooth);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-dialog-sm {
+      max-width: 580px;
+      padding: 32px;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-dark);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--color-dark);
+      color: #ffffff;
+      border-color: var(--color-dark);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .detail-image-col {
+      background-color: var(--color-bg-soft);
+      position: relative;
+      min-height: 440px;
+    }
+
+    .detail-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-info-col {
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-brand {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+    }
+
+    .detail-price {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin: 10px 0 16px;
+    }
+
+    .detail-desc {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* Hộp 3 tầng hương */
+    .scent-pyramid {
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scent-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      font-size: 0.84rem;
+      align-items: baseline;
+    }
+
+    .scent-label {
+      font-weight: 600;
+      color: var(--color-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scent-label i {
+      width: 14px;
+      height: 14px;
+      color: var(--color-accent);
+    }
+
+    .scent-value {
+      color: var(--color-text-secondary);
+    }
+
+    /* Chọn dung tích */
+    .option-group {
+      margin-bottom: 20px;
+    }
+
+    .option-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+    }
+
+    .volume-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .volume-btn {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background-color: #ffffff;
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+
+    .volume-btn:hover {
+      border-color: var(--color-accent);
+    }
+
+    .volume-btn.selected {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .volume-size {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .volume-price {
+      display: block;
+      font-size: 0.74rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Số lượng & Nút thêm giỏ */
+    .detail-purchase-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      height: 46px;
+    }
+
+    .qty-stepper-sm {
+      height: 32px;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-dark);
+      transition: background-color var(--transition-fast);
+    }
+
+    .qty-stepper-sm .qty-btn {
+      width: 28px;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--color-bg-muted);
+    }
+
+    .qty-value {
+      min-width: 34px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .qty-stepper-sm .qty-value {
+      min-width: 26px;
+      font-size: 0.84rem;
+    }
+
+    /* Nội dung Modal chính sách */
+    .policy-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: var(--color-dark);
+      margin-bottom: 14px;
+      padding-right: 36px;
+    }
+
+    .policy-content p {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .policy-content ul {
+      margin: 10px 0 14px 18px;
+      list-style: disc;
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .policy-content li {
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================================================
+       7. GIỎ HÀNG DẠNG DRAWER & THANH TOÁN GIẢ LẬP (CART DRAWER)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background-color: rgba(17, 17, 17, 0.48);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1060;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      background-color: #ffffff;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    .drawer-count-pill {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .drawer-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .drawer-close-btn:hover {
+      background-color: var(--color-bg-muted);
+      color: var(--color-dark);
+    }
+
+    /* Thanh tiến trình miễn phí vận chuyển */
+    .freeship-bar {
+      padding: 14px 24px;
+      background-color: var(--color-bg-soft);
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+
+    .freeship-text {
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .freeship-text strong {
+      color: var(--color-accent);
+    }
+
+    .freeship-text.achieved {
+      color: var(--color-success);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--color-border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--color-accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    /* Nội dung cuộn trong Drawer */
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .cart-empty {
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-text-secondary);
+    }
+
+    .cart-empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--color-bg-soft);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .cart-empty h4 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-dark);
+      margin-bottom: 6px;
+    }
+
+    .cart-empty p {
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      max-width: 260px;
+    }
+
+    /* Danh sách item trong giỏ */
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cart-item-thumb {
+      width: 76px;
+      height: 92px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+    }
+
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-thumb .img-fallback {
+      padding: 6px;
+    }
+
+    .cart-item-thumb .img-fallback svg {
+      width: 28px;
+      height: 36px;
+      margin-bottom: 0;
+    }
+
+    .cart-item-thumb .img-fallback-brand,
+    .cart-item-thumb .img-fallback-name {
+      display: none;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cart-item-brand {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+    }
+
+    .cart-item-name {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.2;
+    }
+
+    .cart-remove-btn {
+      color: var(--color-text-muted);
+      padding: 4px;
+      border-radius: 4px;
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .cart-remove-btn:hover {
+      color: var(--color-danger);
+      background-color: var(--color-danger-bg);
+    }
+
+    .cart-item-meta {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .cart-item-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    /* Footer tổng tiền trong Drawer */
+    .drawer-footer {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-bg-soft);
+      flex-shrink: 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-bottom: 16px;
+    }
+
+    .free-tag {
+      color: var(--color-success);
+      font-weight: 600;
+    }
+
+    /* Form thanh toán giả lập trong Drawer */
+    .checkout-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      margin-bottom: 18px;
+    }
+
+    .checkout-back-btn:hover {
+      text-decoration: underline;
+    }
+
+    .checkout-mini-summary {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      background-color: #ffffff;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-control.invalid {
+      border-color: var(--color-danger);
+      background-color: var(--color-danger-bg);
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--color-danger);
+      margin-top: 4px;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .payment-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .payment-card:has(input:checked) {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-light);
+    }
+
+    .payment-card input {
+      margin-top: 3px;
+      accent-color: var(--color-accent);
+    }
+
+    .payment-card-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    .payment-card-sub {
+      font-size: 0.76rem;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .bank-transfer-info {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background-color: var(--color-bg-soft);
+      border: 1px dashed var(--color-accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .bank-transfer-info.visible {
+      display: block;
+    }
+
+    /* Màn hình xác nhận đặt hàng thành công */
+    .order-success-box {
+      text-align: center;
+      padding: 24px 8px;
+    }
+
+    .success-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .order-success-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+    }
+
+    .order-code-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    .order-receipt {
+      text-align: left;
+      background-color: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+      font-size: 0.84rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    .receipt-label {
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+    }
+
+    .receipt-value {
+      text-align: right;
+      color: var(--color-dark);
+    }
+
+    /* ==========================================================================
+       8. FOOTER (THÔNG TIN LIÊN HỆ, CHÍNH SÁCH & NEWSLETTER)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-bg-soft);
+      border-top: 1px solid var(--color-border);
+      padding: 68px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 0.9fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-secondary);
+      margin: 14px 0 20px;
+      line-height: 1.7;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-dark);
+      transition: all var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .footer-heading {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-dark);
+      margin-bottom: 18px;
+    }
+
+    .footer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.87rem;
+      color: var(--color-text-secondary);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-contact-item i {
+      width: 16px;
+      height: 16px;
+      color: var(--color-accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-link-btn {
+      text-align: left;
+      font-size: 0.87rem;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--color-accent);
+      transform: translateX(3px);
+    }
+
+    .newsletter-desc {
+      font-size: 0.86rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      background-color: #ffffff;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .newsletter-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .newsletter-feedback {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .newsletter-feedback.success {
+      color: var(--color-success);
+    }
+
+    .newsletter-feedback.error {
+      color: var(--color-danger);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       9. THÔNG BÁO TOAST (TOAST NOTIFICATION)
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      background-color: var(--color-dark);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      font-size: 0.86rem;
+      font-weight: 500;
+      max-width: 360px;
+      border-left: 4px solid var(--color-accent-hover);
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast i {
+      width: 18px;
+      height: 18px;
+      color: #8fd3a9;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (DESKTOP, TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .header-nav {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-section {
+        padding: 40px 0 52px;
+      }
+
+      .hero-floating-card {
+        left: 16px;
+        bottom: 16px;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-image-col {
+        min-height: 290px;
+        max-height: 360px;
+      }
+
+      .detail-info-col {
+        padding: 24px 22px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-actions .search-box {
+        display: none;
+      }
+
+      .header-actions {
+        max-width: fit-content;
+      }
+
+      .hero-highlights {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .catalog-section {
+        padding: 52px 0 68px;
+      }
+
+      .catalog-toolbar {
+        padding: 14px;
+      }
+
+      .sort-control {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .sort-select {
+        flex: 1;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-body {
+        padding: 12px;
+      }
+
+      .product-title {
+        font-size: 1.08rem;
+      }
+
+      .product-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-purchase-row {
+        flex-direction: column;
+      }
+
+      .qty-stepper {
+        justify-content: space-between;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .toast {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       HEADER CỐ ĐỊNH: Logo, Bộ lọc nhanh danh mục, Thanh tìm kiếm & Giỏ hàng
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Logo thương hiệu -->
+      <a href="#top" class="brand-logo" aria-label="Trang chủ VERDURE PARFUMS">
+        <span class="brand-logo-main">VERDURE</span>
+        <span class="brand-logo-sub">Parfums Atelier</span>
+      </a>
+
+      <!-- Bộ lọc nhanh danh mục trên Desktop -->
+      <nav class="header-nav" aria-label="Danh mục nước hoa">
+        <button class="nav-cat-btn active" data-category="Tất cả">Tất cả</button>
+        <button class="nav-cat-btn" data-category="Unisex">Unisex</button>
+        <button class="nav-cat-btn" data-category="Nữ">Nữ</button>
+        <button class="nav-cat-btn" data-category="Nam">Nam</button>
+        <button class="nav-cat-btn" data-category="Niche">Niche</button>
+      </nav>
+
+      <!-- Thanh tìm kiếm, nút Giỏ hàng và nút Menu Mobile -->
+      <div class="header-actions">
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input
+            type="text"
+            id="desktopSearchInput"
+            class="search-input"
+            placeholder="Tìm tên nước hoa, thương hiệu..."
+            aria-label="Tìm kiếm sản phẩm"
+          />
+          <button
+            type="button"
+            id="desktopSearchClear"
+            class="search-clear-btn"
+            aria-label="Xóa từ khóa tìm kiếm"
+          >
+            <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="openCartBtn"
+          aria-label="Mở giỏ hàng"
+        >
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Mở menu danh mục"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu & Thanh tìm kiếm gọn gàng trên Mobile/Tablet -->
+    <div class="mobile-drawer-nav" id="mobileDrawerNav">
+      <div class="mobile-search-wrap">
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            class="search-input"
+            placeholder="Tìm tên nước hoa, thương hiệu..."
+            aria-label="Tìm kiếm sản phẩm trên di động"
+          />
+          <button
+            type="button"
+            id="mobileSearchClear"
+            class="search-clear-btn"
+            aria-label="Xóa từ khóa tìm kiếm"
+          >
+            <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-cat-list" aria-label="Danh mục nước hoa trên di động">
+        <button class="nav-cat-btn active" data-category="Tất cả">Tất cả</button>
+        <button class="nav-cat-btn" data-category="Unisex">Unisex</button>
+        <button class="nav-cat-btn" data-category="Nữ">Nữ</button>
+        <button class="nav-cat-btn" data-category="Nam">Nam</button>
+        <button class="nav-cat-btn" data-category="Niche">Niche</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO BANNER: Tiêu đề, mô tả nghệ thuật mùi hương & nút CTA cuộn mượt
+         ====================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            Bộ Sưu Tập Tuyển Chọn 2026
+          </span>
+
+          <h1 class="hero-title">
+            Nghệ Thuật Lưu Giữ <em>Ký Ức</em> Qua Từng Tầng Hương
+          </h1>
+
+          <p class="hero-desc">
+            VERDURE PARFUMS tuyển chọn những tuyệt tác nước hoa Niche và cao cấp từ
+            Grasse, Paris đến New York. Tối giản trong hình thức, sâu lắng trong từng
+            nốt gỗ, thảo mộc và xạ hương nguyên bản.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary" id="heroBuyNowBtn">
+              Mua ngay
+              <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
+            </a>
+            <button type="button" class="btn btn-outline" id="heroExploreNicheBtn">
+              Khám phá dòng Niche
+            </button>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <i data-lucide="shield-check"></i>
+              <div>
+                <div class="hero-highlight-title">100% Chính hãng</div>
+                <div class="hero-highlight-sub">Nhập khẩu trực tiếp</div>
+              </div>
+            </div>
+            <div class="hero-highlight-item">
+              <i data-lucide="truck"></i>
+              <div>
+                <div class="hero-highlight-title">Miễn phí vận chuyển</div>
+                <div class="hero-highlight-sub">Đơn từ 2.000.000đ</div>
+              </div>
+            </div>
+            <div class="hero-highlight-item">
+              <i data-lucide="gift"></i>
+              <div>
+                <div class="hero-highlight-title">Tặng mẫu thử 2ml</div>
+                <div class="hero-highlight-sub">Cho mọi đơn hàng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"
+              alt="Chai nước hoa tối giản VERDURE PARFUMS trên nền ánh sáng tự nhiên"
+              onerror="handleImageError(this)"
+            />
+            <!-- Fallback nghệ thuật bằng SVG khi ảnh không tải được -->
+            <div class="img-fallback">
+              <svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="28" y="8" width="24" height="16" rx="2" />
+                <line x1="34" y1="24" x2="34" y2="32" />
+                <line x1="46" y1="24" x2="46" y2="32" />
+                <rect x="14" y="32" width="52" height="68" rx="6" />
+                <rect x="22" y="48" width="36" height="34" rx="2" stroke-dasharray="2 2" />
+              </svg>
+              <span class="img-fallback-brand">VERDURE ATELIER</span>
+              <span class="img-fallback-name">Haute Parfumerie</span>
+            </div>
+          </div>
+
+          <div class="hero-floating-card">
+            <div class="hero-floating-label">Mùi Hương Biểu Tượng</div>
+            <div class="hero-floating-title">Santal &amp; Cedar Atelier</div>
+            <div class="hero-floating-notes">
+              Gỗ đàn hương · Bạch đậu khấu · Xô thơm
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DANH SÁCH SẢN PHẨM & BỘ LỌC (PRODUCT CATALOG)
+         ====================================================================== -->
+    <section class="catalog-section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Tuyển Tập Độc Quyền</p>
+            <h2 class="section-title">Bộ Sưu Tập Mùi Hương</h2>
+          </div>
+          <p class="results-count" id="resultsCount">Hiển thị 8 sản phẩm</p>
+        </div>
+
+        <!-- Thanh lọc danh mục và sắp xếp -->
+        <div class="catalog-toolbar">
+          <div class="category-pills" id="catalogCategoryPills" role="tablist" aria-label="Lọc theo danh mục">
+            <button class="cat-pill active" data-category="Tất cả">Tất cả</button>
+            <button class="cat-pill" data-category="Unisex">Unisex</button>
+            <button class="cat-pill" data-category="Nữ">Nữ</button>
+            <button class="cat-pill" data-category="Nam">Nam</button>
+            <button class="cat-pill" data-category="Niche">Niche</button>
+          </div>
+
+          <div class="sort-control">
+            <label for="sortSelect" class="sort-label">
+              <i data-lucide="sliders-horizontal" style="width: 15px; height: 15px;"></i>
+              Sắp xếp:
+            </label>
+            <select id="sortSelect" class="sort-select" aria-label="Sắp xếp sản phẩm">
+              <option value="popular">Phổ biến nhất</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+              <option value="rating-desc">Đánh giá cao nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Thanh hiển thị trạng thái tìm kiếm nếu có từ khóa -->
+        <div class="active-filter-bar" id="activeFilterBar">
+          <span id="activeFilterText"></span>
+          <button type="button" class="clear-all-link" id="resetFiltersBtn">
+            <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+            Đặt lại bộ lọc
+          </button>
+        </div>
+
+        <!-- Lưới sản phẩm sẽ được render động bằng JS -->
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER: Thông tin liên hệ, Chính sách & Đăng ký bản tin
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Cột 1: Giới thiệu thương hiệu -->
+        <div>
+          <a href="#top" class="brand-logo">
+            <span class="brand-logo-main">VERDURE</span>
+            <span class="brand-logo-sub">Parfums Atelier</span>
+          </a>
+          <p class="footer-desc">
+            Không gian trải nghiệm nước hoa nghệ thuật tối giản tại TP. Hồ Chí Minh.
+            Chúng tôi trân trọng những nguyên liệu thuần khiết và dấu ấn cá nhân riêng biệt.
+          </p>
+          <div class="social-links">
+            <a href="#top" class="social-btn" aria-label="Instagram VERDURE PARFUMS">
+              <i data-lucide="instagram" style="width: 17px; height: 17px;"></i>
+            </a>
+            <a href="#top" class="social-btn" aria-label="Facebook VERDURE PARFUMS">
+              <i data-lucide="facebook" style="width: 17px; height: 17px;"></i>
+            </a>
+            <a href="#top" class="social-btn" aria-label="Email liên hệ">
+              <i data-lucide="mail" style="width: 17px; height: 17px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột 2: Liên hệ showroom -->
+        <div>
+          <h3 class="footer-heading">Liên Hệ Showroom</h3>
+          <ul class="footer-list">
+            <li class="footer-contact-item">
+              <i data-lucide="map-pin"></i>
+              <span>42 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+            </li>
+            <li class="footer-contact-item">
+              <i data-lucide="phone"></i>
+              <span>Hotline: 1900 8868 (09:00 – 21:30)</span>
+            </li>
+            <li class="footer-contact-item">
+              <i data-lucide="mail"></i>
+              <span>atelier@verdureparfums.vn</span>
+            </li>
+            <li class="footer-contact-item">
+              <i data-lucide="clock"></i>
+              <span>Mở cửa tất cả các ngày trong tuần</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Chính sách & Hỗ trợ -->
+        <div>
+          <h3 class="footer-heading">Chính Sách &amp; Hỗ Trợ</h3>
+          <ul class="footer-list">
+            <li>
+              <button type="button" class="footer-link-btn" data-policy="return">
+                Chính sách đổi trả trong 14 ngày
+              </button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" data-policy="privacy">
+                Chính sách bảo mật thông tin
+              </button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" data-policy="care">
+                Hướng dẫn bảo quản nước hoa
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột 4: Đăng ký bản tin -->
+        <div>
+          <h3 class="footer-heading">Bản Tin Mùi Hương</h3>
+          <p class="newsletter-desc">
+            Nhận lời mời tham dự buổi thử mùi riêng tư và ưu đãi 10% cho đơn hàng đầu tiên.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input
+              type="email"
+              id="newsletterEmail"
+              class="newsletter-input"
+              placeholder="Nhập địa chỉ email của bạn..."
+              aria-label="Email đăng ký nhận bản tin"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-sm">
+              Đăng ký
+            </button>
+          </form>
+          <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VERDURE PARFUMS. Bảo lưu mọi quyền.</span>
+        <span>Thiết kế tối giản dành cho người yêu hương thơm tinh tế.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL CHI TIẾT SẢN PHẨM (PRODUCT DETAIL MODAL)
+       ======================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="productModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProductTitle"
+  >
+    <div class="modal-dialog" id="productModalDialog">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="closeProductModalBtn"
+        aria-label="Đóng chi tiết sản phẩm"
+      >
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+      <!-- Nội dung chi tiết sản phẩm được render động -->
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL CHÍNH SÁCH (POLICY POPUP)
+       ======================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="policyModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="policyModalTitle"
+  >
+    <div class="modal-dialog modal-dialog-sm">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="closePolicyModalBtn"
+        aria-label="Đóng cửa sổ chính sách"
+      >
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+      <div id="policyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       GIỎ HÀNG DẠNG DRAWER & THANH TOÁN GIẢ LẬP (CART DRAWER)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Giỏ hàng của bạn"
+  >
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2 class="drawer-title" id="drawerHeadingTitle">Giỏ Hàng</h2>
+        <span class="drawer-count-pill" id="drawerCountPill">0 sản phẩm</span>
+      </div>
+      <button
+        type="button"
+        class="drawer-close-btn"
+        id="closeCartDrawerBtn"
+        aria-label="Đóng giỏ hàng"
+      >
+        <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+      </button>
+    </div>
+
+    <!-- Thanh tiến trình miễn phí vận chuyển -->
+    <div class="freeship-bar" id="freeShipBar"></div>
+
+    <!-- Nội dung chính của Drawer (Giỏ hàng / Thanh toán / Đặt hàng thành công) -->
+    <div class="drawer-body" id="cartDrawerBody"></div>
+
+    <!-- Khu vực tổng tiền & nút hành động -->
+    <div class="drawer-footer" id="cartDrawerFooter"></div>
+  </aside>
+
+  <!-- Container hiển thị thông báo Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT THUẦN: Dữ liệu mẫu, State, LocalStorage, Render & Tương tác
+       ======================================================================== -->
+  <script>
+    "use strict";
+
+    /* ========================================================================
+       KHỐI 1: CẤU HÌNH & HẰNG SỐ
+       ======================================================================== */
+    const CONFIG = {
+      FREE_SHIP_THRESHOLD: 2000000, // Miễn phí vận chuyển cho đơn từ 2.000.000đ
+      SHIPPING_FEE: 35000,          // Phí vận chuyển tiêu chuẩn 35.000đ
+      STORAGE_KEY: "verdure_parfums_cart_v1",
+      DEFAULT_VOLUME: "50ml",
+    };
+
+    /* ========================================================================
+       KHỐI 2: DỮ LIỆU MẪU (MOCK DATA) — 8 NƯỚC HOA CAO CẤP & 3 CHÍNH SÁCH
+       ======================================================================== */
+    const MOCK_PRODUCTS = [
+      {
+        id: "le-labo-santal-33",
+        name: "Santal 33 Eau de Parfum",
+        brand: "Le Labo",
+        category: "Unisex",
+        basePrice: 5450000,
+        volumes: {
+          "30ml": 3850000,
+          "50ml": 5450000,
+          "100ml": 7950000,
+        },
+        rating: 4.9,
+        reviewCount: 248,
+        popularity: 99,
+        description:
+          "Biểu tượng hương gỗ đàn hương đương đại lấy cảm hứng từ tinh thần tự do vùng viễn Tây nước Mỹ. Hòa quyện giữa nét cay ấm của bạch đậu khấu, da thuộc mềm mại và tuyết tùng khô thanh tao, lưu hương bền bỉ suốt cả ngày.",
+        notes: {
+          top: "Bạch đậu khấu, Hoa diên vĩ, Hoa tím",
+          heart: "Gỗ đàn hương Úc, Giấy cói Papyrus, Tuyết tùng Virginia",
+          base: "Da thuộc mềm, Xạ hương, Hổ phách khô",
+        },
+        image:
+          "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "byredo-mojave-ghost",
+        name: "Mojave Ghost Eau de Parfum",
+        brand: "Byredo",
+        category: "Nữ",
+        basePrice: 4850000,
+        volumes: {
+          "30ml": 3450000,
+          "50ml": 4850000,
+          "100ml": 6950000,
+        },
+        rating: 4.8,
+        reviewCount: 184,
+        popularity: 94,
+        description:
+          "Lấy cảm hứng từ loài hoa ma hiếm quý nở giữa sa mạc Mojave khô cằn. Hương thơm trong trẻo, tinh tế như làn sương mỏng với chút ngọt thanh của hồng xiêm, hoa mộc lan và gỗ đàn hương mềm mượt.",
+        notes: {
+          top: "Hạt vông vang Ambrette, Hồng xiêm Jamaica",
+          heart: "Hoa tím, Hoa mộc lan, Gỗ đàn hương",
+          base: "Hổ phách giòn, Gỗ tuyết tùng trắng, Xạ hương",
+        },
+        image:
+          "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "diptyque-philosykos",
+        name: "Philosykos Eau de Parfum",
+        brand: "Diptyque",
+        category: "Niche",
+        basePrice: 4350000,
+        volumes: {
+          "30ml": 3150000,
+          "50ml": 4350000,
+          "100ml": 5950000,
+        },
+        rating: 4.9,
+        reviewCount: 162,
+        popularity: 92,
+        description:
+          "Khúc ca tôn vinh trọn vẹn cây sung Hy Lạp dưới nắng hè Địa Trung Hải: màu xanh mướt của lá non, vị béo dịu từ nhựa quả sung và hơi ấm mộc mạc của thân gỗ trắng.",
+        notes: {
+          top: "Lá sung xanh tươi, Quả sung chín nhẹ",
+          heart: "Hương xanh thảo mộc, Chút dừa thanh mát",
+          base: "Gỗ cây sung, Tuyết tùng trắng, Tiêu đen nhẹ",
+        },
+        image:
+          "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "jo-malone-wood-sage",
+        name: "Wood Sage & Sea Salt Cologne",
+        brand: "Jo Malone London",
+        category: "Unisex",
+        basePrice: 3250000,
+        volumes: {
+          "30ml": 2150000,
+          "50ml": 3250000,
+          "100ml": 4650000,
+        },
+        rating: 4.7,
+        reviewCount: 312,
+        popularity: 96,
+        description:
+          "Thoát khỏi nhịp sống thường nhật đến bờ biển nước Anh lộng gió. Làn sóng trắng mang theo vị muối biển khoáng đạt quyện cùng mùi đất mộc mạc của cây xô thơm, mang lại cảm giác tự do, dễ chịu.",
+        notes: {
+          top: "Hạt vông vang, Bưởi chùm nhẹ",
+          heart: "Muối biển khoáng chất, Tảo biển",
+          base: "Cây xô thơm Sage, Gỗ lũa tự nhiên",
+        },
+        image:
+          "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "maison-margiela-jazz-club",
+        name: "Replica Jazz Club EDT",
+        brand: "Maison Margiela",
+        category: "Nam",
+        basePrice: 3450000,
+        volumes: {
+          "30ml": 2250000,
+          "50ml": 3450000,
+          "100ml": 4550000,
+        },
+        rating: 4.8,
+        reviewCount: 205,
+        popularity: 91,
+        description:
+          "Tái hiện bầu không khí ấm áp, phóng khoáng của một câu lạc bộ nhạc Jazz tại Brooklyn thập niên cũ. Vị ngọt nồng của rượu rum, lá thuốc lá vàng và đậu tonka tạo nên sức hút lịch lãm đầy chiều sâu.",
+        notes: {
+          top: "Tiêu hồng, Hoa cam Neroli, Chanh vàng",
+          heart: "Rượu Rum nguyên chất, Cỏ hương bài Java, Xô thơm",
+          base: "Lá thuốc lá, Đậu vani Bourbon, Nhựa bồ đề",
+        },
+        image:
+          "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "tom-ford-oud-wood",
+        name: "Oud Wood Eau de Parfum",
+        brand: "Tom Ford",
+        category: "Niche",
+        basePrice: 6800000,
+        volumes: {
+          "30ml": 4950000,
+          "50ml": 6800000,
+          "100ml": 9650000,
+        },
+        rating: 5.0,
+        reviewCount: 193,
+        popularity: 97,
+        description:
+          "Một trong những sáng tạo trầm hương kinh điển bậc nhất thế giới nước hoa hiện đại. Gỗ trầm quý hiếm được làm dịu bởi gỗ hồng sắc, tiêu Tứ Xuyên và vani khói, mang đến thần thái sang trọng, tĩnh tại.",
+        notes: {
+          top: "Gỗ hồng sắc Brazil, Bạch đậu khấu, Tiêu Tứ Xuyên",
+          heart: "Trầm hương Oud quý, Gỗ đàn hương, Cỏ hương bài",
+          base: "Đậu Tonka, Vani ấm, Hổ phách",
+        },
+        image:
+          "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "chanel-bleu-edp",
+        name: "Bleu de Chanel Eau de Parfum",
+        brand: "Chanel",
+        category: "Nam",
+        basePrice: 3650000,
+        volumes: {
+          "30ml": 2650000,
+          "50ml": 3650000,
+          "100ml": 4850000,
+        },
+        rating: 4.8,
+        reviewCount: 420,
+        popularity: 98,
+        description:
+          "Chuẩn mực của sự điềm đạm và hiện đại dành cho quý ông. Mở đầu bằng bưởi và bạc hà tươi mát, dần chuyển sang tầng hương hổ phách gỗ tuyết tùng sâu lắng, dễ dùng trong mọi hoàn cảnh từ công sở đến dạ tiệc.",
+        notes: {
+          top: "Bưởi chùm, Chanh vàng, Bạc hà, Tiêu hồng",
+          heart: "Gừng tươi, Nhục đậu khấu, Hoa nhài",
+          base: "Hương trầm, Tuyết tùng, Gỗ đàn hương, Hổ phách",
+        },
+        image:
+          "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "byredo-blanche",
+        name: "Blanche Eau de Parfum",
+        brand: "Byredo",
+        category: "Nữ",
+        basePrice: 4650000,
+        volumes: {
+          "30ml": 3250000,
+          "50ml": 4650000,
+          "100ml": 6650000,
+        },
+        rating: 4.9,
+        reviewCount: 176,
+        popularity: 90,
+        description:
+          "Hương thơm thuần khiết tựa tấm vải lanh trắng tinh khôi vừa phơi nắng sớm. Sự kết hợp tối giản giữa hoa hồng trắng, aldehyde thanh sạch và xạ hương da thịt mang lại cảm giác nhẹ nhàng, thanh lịch tuyệt đối.",
+        notes: {
+          top: "Aldehyde thanh sạch, Hoa hồng trắng, Tiêu hồng",
+          heart: "Hoa mẫu đơn, Hoa tím, Hoa cam châu Phi",
+          base: "Xạ hương mềm, Gỗ sáng màu, Gỗ đàn hương",
+        },
+        image:
+          "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=800&q=80",
+      },
+    ];
+
+    // Nội dung tóm tắt cho Popup Chính sách ở Footer
+    const POLICY_CONTENT = {
+      return: {
+        title: "Chính Sách Đổi Trả Trong 14 Ngày",
+        html: `
+          <p>Tại <strong>VERDURE PARFUMS</strong>, sự hài lòng về trải nghiệm mùi hương của bạn luôn được đặt lên hàng đầu.</p>
+          <ul>
+            <li>Hỗ trợ đổi mới hoặc hoàn tiền trong vòng <strong>14 ngày</strong> kể từ ngày nhận hàng nếu sản phẩm còn nguyên seal nilon và hộp gốc.</li>
+            <li>Mỗi đơn hàng đều kèm theo mẫu thử 2ml tương ứng (khi có sẵn) để bạn trải nghiệm trên da trước khi mở seal chai lớn.</li>
+            <li>Đổi mới 100% miễn phí trong 48 giờ nếu sản phẩm bị lỗi vòi xịt, nứt vỡ do quá trình vận chuyển.</li>
+          </ul>
+          <p>Vui lòng liên hệ hotline <strong>1900 8868</strong> hoặc email <strong>atelier@verdureparfums.vn</strong> để được hỗ trợ nhanh nhất.</p>
+        `,
+      },
+      privacy: {
+        title: "Chính Sách Bảo Mật Thông Tin",
+        html: `
+          <p>Chúng tôi tôn trọng tuyệt đối quyền riêng tư và cam kết bảo vệ dữ liệu cá nhân của khách hàng.</p>
+          <ul>
+            <li>Thông tin họ tên, số điện thoại và địa chỉ chỉ được sử dụng cho mục đích xác nhận đơn hàng, giao nhận và chăm sóc hậu mãi.</li>
+            <li>VERDURE PARFUMS không chia sẻ, mua bán hoặc trao đổi dữ liệu khách hàng cho bất kỳ bên thứ ba nào ngoài đơn vị vận chuyển đối tác.</li>
+            <li>Bạn có quyền yêu cầu cập nhật hoặc xóa thông tin nhận bản tin bất cứ lúc nào.</li>
+          </ul>
+        `,
+      },
+      care: {
+        title: "Hướng Dẫn Bảo Quản Nước Hoa",
+        html: `
+          <p>Để giữ trọn vẹn cấu trúc 3 tầng hương và độ lưu hương chuẩn mực của nước hoa cao cấp, bạn nên lưu ý:</p>
+          <ul>
+            <li><strong>Tránh ánh nắng trực tiếp &amp; nhiệt độ cao:</strong> Đặt chai nước hoa ở nơi khô ráo, thoáng mát (nhiệt độ lý tưởng 18°C – 24°C), tránh phòng tắm ẩm ướt.</li>
+            <li><strong>Đậy kín nắp sau khi dùng:</strong> Giúp hạn chế quá trình oxy hóa tinh dầu tự nhiên.</li>
+            <li><strong>Không lắc chai trước khi xịt:</strong> Lắc mạnh có thể tạo bọt khí và làm biến đổi nốt hương đầu tinh tế.</li>
+          </ul>
+        `,
+      },
+    };
+
+    /* ========================================================================
+       KHỐI 3: QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE (APPLICATION STATE)
+       ======================================================================== */
+    const state = {
+      category: "Tất cả",
+      searchQuery: "",
+      sortBy: "popular",
+      cart: [], // [{ productId, volume, qty }]
+      activeModalProductId: null,
+      modalSelectedVolume: CONFIG.DEFAULT_VOLUME,
+      modalQty: 1,
+      drawerStep: "cart", // 'cart' | 'checkout' | 'success'
+      lastOrder: null,
+    };
+
+    /**
+     * Đọc giỏ hàng từ LocalStorage an toàn với try/catch
+     */
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          // Chỉ giữ lại các item có productId và volume hợp lệ
+          state.cart = parsed.filter((item) => {
+            const product = MOCK_PRODUCTS.find((p) => p.id === item.productId);
+            return (
+              product &&
+              product.volumes[item.volume] &&
+              Number.isInteger(item.qty) &&
+              item.qty > 0
+            );
+          });
+        }
+      } catch (err) {
+        console.warn("Không thể đọc giỏ hàng từ LocalStorage:", err);
+        state.cart = [];
+      }
+    }
+
+    /**
+     * Lưu giỏ hàng vào LocalStorage
+     */
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.cart));
+      } catch (err) {
+        console.warn("Không thể lưu giỏ hàng vào LocalStorage:", err);
+      }
+    }
+
+    /* ========================================================================
+       KHỐI 4: CÁC HÀM TIỆN ÍCH (HELPERS)
+       ======================================================================== */
+
+    /** Định dạng số tiền sang chuẩn VNĐ (ví dụ: 5.450.000đ) */
+    function formatPrice(amount) {
+      return new Intl.NumberFormat("vi-VN").format(amount) + "đ";
+    }
+
+    /** Chống XSS khi chèn chuỗi do người dùng nhập vào HTML */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /** Tìm sản phẩm theo ID */
+    function getProductById(productId) {
+      return MOCK_PRODUCTS.find((p) => p.id === productId) || null;
+    }
+
+    /** Tạo HTML đánh giá sao trực quan */
+    function renderStarsHTML(rating) {
+      const fullStars = Math.round(rating);
+      let html = '<span class="stars-wrap" aria-hidden="true">';
+      for (let i = 1; i <= 5; i++) {
+        const filled = i <= fullStars;
+        html += `<i data-lucide="star" style="${
+          filled
+            ? "fill: var(--color-star); color: var(--color-star);"
+            : "color: #d6d9d6;"
+        }"></i>`;
+      }
+      html += "</span>";
+      return html;
+    }
+
+    /** Tạo SVG fallback khi ảnh sản phẩm không tải được */
+    function createFallbackHTML(brand, name) {
+      return `
+        <div class="img-fallback">
+          <svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="28" y="8" width="24" height="16" rx="2" />
+            <line x1="34" y1="24" x2="34" y2="32" />
+            <line x1="46" y1="24" x2="46" y2="32" />
+            <rect x="14" y="32" width="52" height="68" rx="6" />
+            <rect x="22" y="48" width="36" height="34" rx="2" stroke-dasharray="2 2" />
+          </svg>
+          <span class="img-fallback-brand">${escapeHtml(brand)}</span>
+          <span class="img-fallback-name">${escapeHtml(name)}</span>
+        </div>
+      `;
+    }
+
+    /** Hàm xử lý lỗi ảnh toàn cục (gọi qua thuộc tính onerror) */
+    window.handleImageError = function (imgEl) {
+      imgEl.style.display = "none";
+      const fallback = imgEl.nextElementSibling;
+      if (fallback && fallback.classList.contains("img-fallback")) {
+        fallback.classList.add("is-visible");
+      }
+    };
+
+    /** Tính toán số liệu giỏ hàng (tổng số lượng, tạm tính, phí ship, tổng cộng) */
+    function calculateCartTotals() {
+      let totalQty = 0;
+      let subtotal = 0;
+
+      state.cart.forEach((item) => {
+        const product = getProductById(item.productId);
+        if (!product) return;
+        const unitPrice = product.volumes[item.volume] || product.basePrice;
+        totalQty += item.qty;
+        subtotal += unitPrice * item.qty;
+      });
+
+      const isFreeShip = subtotal >= CONFIG.FREE_SHIP_THRESHOLD || subtotal === 0;
+      const shippingFee = subtotal === 0 ? 0 : isFreeShip ? 0 : CONFIG.SHIPPING_FEE;
+      const grandTotal = subtotal + shippingFee;
+      const remainingForFreeShip = Math.max(0, CONFIG.FREE_SHIP_THRESHOLD - subtotal);
+
+      return {
+        totalQty,
+        subtotal,
+        shippingFee,
+        grandTotal,
+        isFreeShip,
+        remainingForFreeShip,
+      };
+    }
+
+    /** Tạo mã đơn hàng ngẫu nhiên tinh gọn */
+    function generateOrderCode() {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      return `VD-2026-${randomNum}`;
+    }
+
+    /** Khởi tạo lại bộ icon Lucide sau mỗi lần cập nhật DOM động */
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ========================================================================
+       KHỐI 5: RENDER GIAO DIỆN (UI RENDERING)
+       ======================================================================== */
+
+    /**
+     * Lọc và sắp xếp danh sách sản phẩm theo state hiện tại
+     */
+    function getFilteredProducts() {
+      const keyword = state.searchQuery.trim().toLowerCase();
+
+      let list = MOCK_PRODUCTS.filter((product) => {
+        const matchCategory =
+          state.category === "Tất cả" || product.category === state.category;
+        if (!matchCategory) return false;
+
+        if (!keyword) return true;
+        const searchableText = [
+          product.name,
+          product.brand,
+          product.category,
+          product.description,
+          product.notes.top,
+          product.notes.heart,
+          product.notes.base,
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return searchableText.includes(keyword);
+      });
+
+      // Sắp xếp kết quả
+      list = [...list];
+      switch (state.sortBy) {
+        case "price-asc":
+          list.sort((a, b) => a.basePrice - b.basePrice);
+          break;
+        case "price-desc":
+          list.sort((a, b) => b.basePrice - a.basePrice);
+          break;
+        case "rating-desc":
+          list.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+          break;
+        case "popular":
+        default:
+          list.sort((a, b) => b.popularity - a.popularity);
+          break;
+      }
+
+      return list;
+    }
+
+    /**
+     * Đồng bộ trạng thái active của nút danh mục ở Header, Mobile Menu và Catalog
+     */
+    function syncCategoryButtons() {
+      document.querySelectorAll("[data-category]").forEach((btn) => {
+        const isActive = btn.dataset.category === state.category;
+        btn.classList.toggle("active", isActive);
+      });
+    }
+
+    /**
+     * Render lưới sản phẩm, bộ đếm kết quả và trạng thái rỗng
+     */
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const countEl = document.getElementById("resultsCount");
+      const filterBar = document.getElementById("activeFilterBar");
+      const filterText = document.getElementById("activeFilterText");
+
+      const products = getFilteredProducts();
+      countEl.textContent = `Hiển thị ${products.length} trên ${MOCK_PRODUCTS.length} sản phẩm`;
+
+      // Hiển thị thanh trạng thái khi đang lọc danh mục hoặc tìm kiếm
+      const hasActiveFilter =
+        state.category !== "Tất cả" || state.searchQuery.trim() !== "";
+      if (hasActiveFilter) {
+        const parts = [];
+        if (state.category !== "Tất cả") {
+          parts.push(`Danh mục: <strong>${escapeHtml(state.category)}</strong>`);
+        }
+        if (state.searchQuery.trim() !== "") {
+          parts.push(`Từ khóa: <strong>"${escapeHtml(state.searchQuery.trim())}"</strong>`);
+        }
+        filterText.innerHTML = `Đang lọc theo ${parts.join(" · ")}`;
+        filterBar.classList.add("visible");
+      } else {
+        filterBar.classList.remove("visible");
+      }
+
+      // Trạng thái rỗng (Empty state)
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i data-lucide="search" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3>Không tìm thấy mùi hương phù hợp</h3>
+            <p>
+              Rất tiếc, không có sản phẩm nào khớp với tiêu chí hiện tại của bạn.
+              Hãy thử từ khóa khác hoặc xem toàn bộ bộ sưu tập.
+            </p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">
+              <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
+              Đặt lại bộ lọc
+            </button>
+          </div>
+        `;
+        document
+          .getElementById("emptyResetBtn")
+          .addEventListener("click", resetAllFilters);
+        refreshIcons();
+        return;
+      }
+
+      // Render các Product Card
+      grid.innerHTML = products
+        .map(
+          (product) => `
+          <article class="product-card" data-product-id="${product.id}">
+            <div class="product-media" data-action="open-detail" data-id="${product.id}">
+              <img
+                src="${product.image}"
+                alt="${escapeHtml(product.brand)} ${escapeHtml(product.name)}"
+                loading="lazy"
+                onerror="handleImageError(this)"
+              />
+              ${createFallbackHTML(product.brand, product.name)}
+              <span class="product-badge">${escapeHtml(product.category)}</span>
+            </div>
+
+            <div class="product-body">
+              <span class="product-brand">${escapeHtml(product.brand)}</span>
+              <h3 class="product-title" data-action="open-detail" data-id="${product.id}">
+                ${escapeHtml(product.name)}
+              </h3>
+
+              <div class="product-rating">
+                ${renderStarsHTML(product.rating)}
+                <span><strong>${product.rating.toFixed(1)}</strong> (${product.reviewCount})</span>
+              </div>
+
+              <div class="product-price-row">
+                <span class="product-price">${formatPrice(product.basePrice)}</span>
+                <span class="product-volume-hint">/ 50ml</span>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-action="open-detail"
+                  data-id="${product.id}"
+                >
+                  Xem chi tiết
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-action="quick-add"
+                  data-id="${product.id}"
+                >
+                  <i data-lucide="shopping-bag" style="width: 14px; height: 14px;"></i>
+                  Thêm giỏ
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      refreshIcons();
+    }
+
+    /**
+     * Render nội dung Modal Chi tiết sản phẩm
+     */
+    function renderProductModal() {
+      const product = getProductById(state.activeModalProductId);
+      if (!product) return;
+
+      const selectedPrice =
+        product.volumes[state.modalSelectedVolume] || product.basePrice;
+      const modalBody = document.getElementById("productModalBody");
+
+      const volumeButtonsHTML = Object.entries(product.volumes)
+        .map(([vol, price]) => {
+          const isSelected = vol === state.modalSelectedVolume;
+          return `
+            <button
+              type="button"
+              class="volume-btn ${isSelected ? "selected" : ""}"
+              data-modal-volume="${vol}"
+            >
+              <span class="volume-size">${vol}</span>
+              <span class="volume-price">${formatPrice(price)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      modalBody.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-image-col">
+            <img
+              src="${product.image}"
+              alt="${escapeHtml(product.brand)} ${escapeHtml(product.name)}"
+              onerror="handleImageError(this)"
+            />
+            ${createFallbackHTML(product.brand, product.name)}
+            <span class="product-badge">${escapeHtml(product.category)}</span>
+          </div>
+
+          <div class="detail-info-col">
+            <span class="detail-brand">${escapeHtml(product.brand)}</span>
+            <h2 class="detail-title" id="modalProductTitle">${escapeHtml(product.name)}</h2>
+
+            <div class="product-rating">
+              ${renderStarsHTML(product.rating)}
+              <span><strong>${product.rating.toFixed(1)}</strong> · ${product.reviewCount} đánh giá đã xác thực</span>
+            </div>
+
+            <div class="detail-price" id="modalDynamicPrice">
+              ${formatPrice(selectedPrice)}
+            </div>
+
+            <p class="detail-desc">${escapeHtml(product.description)}</p>
+
+            <!-- Cấu trúc 3 tầng hương -->
+            <div class="scent-pyramid">
+              <div class="scent-row">
+                <span class="scent-label"><i data-lucide="wind"></i>Hương đầu</span>
+                <span class="scent-value">${escapeHtml(product.notes.top)}</span>
+              </div>
+              <div class="scent-row">
+                <span class="scent-label"><i data-lucide="droplets"></i>Hương giữa</span>
+                <span class="scent-value">${escapeHtml(product.notes.heart)}</span>
+              </div>
+              <div class="scent-row">
+                <span class="scent-label"><i data-lucide="leaf"></i>Hương cuối</span>
+                <span class="scent-value">${escapeHtml(product.notes.base)}</span>
+              </div>
+            </div>
+
+            <!-- Chọn dung tích -->
+            <div class="option-group">
+              <span class="option-label">Chọn dung tích</span>
+              <div class="volume-options">
+                ${volumeButtonsHTML}
+              </div>
+            </div>
+
+            <!-- Chọn số lượng & Thêm vào giỏ hàng -->
+            <div class="detail-purchase-row">
+              <div class="qty-stepper" aria-label="Chọn số lượng">
+                <button type="button" class="qty-btn" id="modalQtyMinus" aria-label="Giảm số lượng">
+                  <i data-lucide="minus" style="width: 15px; height: 15px;"></i>
+                </button>
+                <span class="qty-value" id="modalQtyValue">${state.modalQty}</span>
+                <button type="button" class="qty-btn" id="modalQtyPlus" aria-label="Tăng số lượng">
+                  <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full" id="modalAddToCartBtn">
+                <i data-lucide="shopping-bag" style="width: 17px; height: 17px;"></i>
+                Thêm vào giỏ · ${formatPrice(selectedPrice * state.modalQty)}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Gắn sự kiện bên trong Modal
+      modalBody.querySelectorAll("[data-modal-volume]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalSelectedVolume = btn.dataset.modalVolume;
+          renderProductModal();
+        });
+      });
+
+      document.getElementById("modalQtyMinus").addEventListener("click", () => {
+        if (state.modalQty > 1) {
+          state.modalQty -= 1;
+          renderProductModal();
+        }
+      });
+
+      document.getElementById("modalQtyPlus").addEventListener("click", () => {
+        if (state.modalQty < 20) {
+          state.modalQty += 1;
+          renderProductModal();
+        }
+      });
+
+      document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
+        addToCart(product.id, state.modalSelectedVolume, state.modalQty);
+        closeProductModal();
+      });
+
+      refreshIcons();
+    }
+
+    /**
+     * Cập nhật huy hiệu (badge) số lượng giỏ hàng trên Header
+     */
+    function updateCartBadge(animate = false) {
+      const { totalQty } = calculateCartTotals();
+      const badge = document.getElementById("cartBadge");
+      badge.textContent = totalQty;
+
+      if (animate) {
+        badge.classList.remove("bump");
+        void badge.offsetWidth; // Kích hoạt reflow để chạy lại animation
+        badge.classList.add("bump");
+        setTimeout(() => badge.classList.remove("bump"), 280);
+      }
+    }
+
+    /**
+     * Render toàn bộ Giỏ hàng Drawer (hỗ trợ 3 bước: cart, checkout, success)
+     */
+    function renderCartDrawer() {
+      const totals = calculateCartTotals();
+      const titleEl = document.getElementById("drawerHeadingTitle");
+      const countPill = document.getElementById("drawerCountPill");
+      const freeShipBar = document.getElementById("freeShipBar");
+      const bodyEl = document.getElementById("cartDrawerBody");
+      const footerEl = document.getElementById("cartDrawerFooter");
+
+      updateCartBadge(false);
+      countPill.textContent = `${totals.totalQty} sản phẩm`;
+
+      // Hiển thị/ẩn thanh tiến trình miễn phí ship
+      if (state.drawerStep === "cart" && state.cart.length > 0) {
+        freeShipBar.style.display = "block";
+        const progressPercent = Math.min(
+          100,
+          Math.round((totals.subtotal / CONFIG.FREE_SHIP_THRESHOLD) * 100)
+        );
+
+        freeShipBar.innerHTML = totals.isFreeShip
+          ? `
+            <div class="freeship-text achieved">
+              <i data-lucide="check-circle-2" style="width: 16px; height: 16px;"></i>
+              <span>Chúc mừng! Đơn hàng được <strong>Miễn phí vận chuyển</strong>.</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          `
+          : `
+            <div class="freeship-text">
+              <i data-lucide="truck" style="width: 16px; height: 16px; color: var(--color-accent);"></i>
+              <span>Mua thêm <strong>${formatPrice(
+                totals.remainingForFreeShip
+              )}</strong> để được Miễn phí vận chuyển</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${progressPercent}%;"></div>
+            </div>
+          `;
+      } else {
+        freeShipBar.style.display = "none";
+      }
+
+      /* ----- BƯỚC 3: ĐẶT HÀNG THÀNH CÔNG ----- */
+      if (state.drawerStep === "success" && state.lastOrder) {
+        titleEl.textContent = "Đặt Hàng Thành Công";
+        countPill.style.display = "none";
+        footerEl.style.display = "none";
+
+        const o = state.lastOrder;
+        bodyEl.innerHTML = `
+          <div class="order-success-box">
+            <div class="success-emblem">
+              <i data-lucide="check" style="width: 32px; height: 32px;"></i>
+            </div>
+            <h3>Cảm ơn bạn đã đặt hàng!</h3>
+            <p style="font-size: 0.88rem; color: var(--color-text-secondary); margin-bottom: 14px;">
+              Đơn hàng của bạn đã được VERDURE PARFUMS tiếp nhận và sẽ sớm được xác nhận qua điện thoại.
+            </p>
+            <div class="order-code-badge">Mã đơn hàng: ${escapeHtml(o.orderCode)}</div>
+
+            <div class="order-receipt">
+              <div class="receipt-row">
+                <span class="receipt-label">Người nhận</span>
+                <span class="receipt-value">${escapeHtml(o.fullName)}</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Số điện thoại</span>
+                <span class="receipt-value">${escapeHtml(o.phone)}</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Địa chỉ</span>
+                <span class="receipt-value">${escapeHtml(o.address)}</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Thanh toán</span>
+                <span class="receipt-value">${escapeHtml(o.paymentLabel)}</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Số lượng</span>
+                <span class="receipt-value">${o.totalQty} sản phẩm</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Tổng thanh toán</span>
+                <span class="receipt-value" style="color: var(--color-accent);">${formatPrice(
+                  o.grandTotal
+                )}</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="continueShoppingAfterOrder">
+              Tiếp tục khám phá mùi hương
+            </button>
+          </div>
+        `;
+
+        document
+          .getElementById("continueShoppingAfterOrder")
+          .addEventListener("click", () => {
+            state.drawerStep = "cart";
+            closeCartDrawer();
+          });
+
+        refreshIcons();
+        return;
+      }
+
+      countPill.style.display = "inline-block";
+
+      /* ----- BƯỚC 2: FORM THANH TOÁN GIẢ LẬP ----- */
+      if (state.drawerStep === "checkout" && state.cart.length > 0) {
+        titleEl.textContent = "Thông Tin Đặt Hàng";
+        footerEl.style.display = "none";
+
+        bodyEl.innerHTML = `
+          <button type="button" class="checkout-back-btn" id="backToCartBtn">
+            <i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i>
+            Quay lại giỏ hàng
+          </button>
+
+          <div class="checkout-mini-summary">
+            <span>Tổng cộng (${totals.totalQty} sản phẩm)</span>
+            <strong style="color: var(--color-accent); font-size: 1rem;">${formatPrice(
+              totals.grandTotal
+            )}</strong>
+          </div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="form-group">
+              <label for="customerName" class="form-label">Họ và tên *</label>
+              <input
+                type="text"
+                id="customerName"
+                class="form-control"
+                placeholder="Nguyễn Minh Anh"
+                required
+              />
+              <span class="form-error" id="errName">Vui lòng nhập họ và tên của bạn.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone" class="form-label">Số điện thoại *</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                class="form-control"
+                placeholder="0901 234 567"
+                required
+              />
+              <span class="form-error" id="errPhone">Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số).</span>
+            </div>
+
+            <div class="form-group">
+              <label for="customerAddress" class="form-label">Địa chỉ giao hàng *</label>
+              <textarea
+                id="customerAddress"
+                class="form-control"
+                rows="2"
+                placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành..."
+                required
+              ></textarea>
+              <span class="form-error" id="errAddress">Vui lòng nhập địa chỉ giao hàng chi tiết.</span>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Phương thức thanh toán</span>
+              <div class="payment-options">
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="cod" checked />
+                  <div>
+                    <div class="payment-card-title">Thanh toán khi nhận hàng (COD)</div>
+                    <div class="payment-card-sub">Kiểm tra nguyên seal hộp trước khi thanh toán.</div>
+                  </div>
+                </label>
+
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="bank" />
+                  <div>
+                    <div class="payment-card-title">Chuyển khoản ngân hàng</div>
+                    <div class="payment-card-sub">Ưu tiên xử lý và gói quà cao cấp miễn phí.</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="bank-transfer-info" id="bankTransferInfo">
+                <strong>Thông tin chuyển khoản giả lập:</strong><br />
+                Ngân hàng: Vietcombank · Chi nhánh TP.HCM<br />
+                Chủ TK: CÔNG TY TNHH VERDURE PARFUMS<br />
+                Số TK: <strong>0071 0012 8868 9</strong><br />
+                Nội dung: <em>SĐT + VERDURE</em>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top: 8px; padding: 13px;">
+              <i data-lucide="check-circle-2" style="width: 17px; height: 17px;"></i>
+              Xác nhận đặt hàng · ${formatPrice(totals.grandTotal)}
+            </button>
+          </form>
+        `;
+
+        // Sự kiện quay lại giỏ hàng
+        document.getElementById("backToCartBtn").addEventListener("click", () => {
+          state.drawerStep = "cart";
+          renderCartDrawer();
+        });
+
+        // Ẩn/hiện thông tin chuyển khoản theo radio
+        const bankInfo = document.getElementById("bankTransferInfo");
+        bodyEl.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            bankInfo.classList.toggle("visible", radio.value === "bank" && radio.checked);
+          });
+        });
+
+        // Sự kiện xác nhận đặt hàng
+        document
+          .getElementById("checkoutForm")
+          .addEventListener("submit", handleCheckoutSubmit);
+
+        refreshIcons();
+        return;
+      }
+
+      /* ----- BƯỚC 1: DANH SÁCH GIỎ HÀNG ----- */
+      titleEl.textContent = "Giỏ Hàng";
+
+      if (state.cart.length === 0) {
+        footerEl.style.display = "none";
+        bodyEl.innerHTML = `
+          <div class="cart-empty">
+            <div class="cart-empty-icon">
+              <i data-lucide="shopping-bag" style="width: 26px; height: 26px;"></i>
+            </div>
+            <h4>Giỏ hàng đang trống</h4>
+            <p>Hãy khám phá bộ sưu tập nước hoa tinh tế và chọn cho mình một dấu ấn riêng.</p>
+            <button type="button" class="btn btn-primary" id="emptyCartBrowseBtn">
+              Khám phá bộ sưu tập
+            </button>
+          </div>
+        `;
+        document
+          .getElementById("emptyCartBrowseBtn")
+          .addEventListener("click", () => {
+            closeCartDrawer();
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+          });
+        refreshIcons();
+        return;
+      }
+
+      // Render từng dòng sản phẩm trong giỏ
+      bodyEl.innerHTML = `
+        <div class="cart-items-list">
+          ${state.cart
+            .map((item) => {
+              const product = getProductById(item.productId);
+              if (!product) return "";
+              const unitPrice = product.volumes[item.volume] || product.basePrice;
+              return `
+                <div class="cart-item">
+                  <div class="cart-item-thumb">
+                    <img
+                      src="${product.image}"
+                      alt="${escapeHtml(product.name)}"
+                      onerror="handleImageError(this)"
+                    />
+                    ${createFallbackHTML(product.brand, product.name)}
+                  </div>
+
+                  <div>
+                    <div class="cart-item-top">
+                      <div>
+                        <div class="cart-item-brand">${escapeHtml(product.brand)}</div>
+                        <div class="cart-item-name">${escapeHtml(product.name)}</div>
+                      </div>
+                      <button
+                        type="button"
+                        class="cart-remove-btn"
+                        data-cart-action="remove"
+                        data-id="${product.id}"
+                        data-volume="${item.volume}"
+                        aria-label="Xóa sản phẩm khỏi giỏ"
+                      >
+                        <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+                      </button>
+                    </div>
+
+                    <span class="cart-item-meta">Dung tích: ${item.volume}</span>
+
+                    <div class="cart-item-bottom">
+                      <div class="qty-stepper qty-stepper-sm">
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          data-cart-action="dec"
+                          data-id="${product.id}"
+                          data-volume="${item.volume}"
+                          aria-label="Giảm số lượng"
+                        >
+                          <i data-lucide="minus" style="width: 12px; height: 12px;"></i>
+                        </button>
+                        <span class="qty-value">${item.qty}</span>
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          data-cart-action="inc"
+                          data-id="${product.id}"
+                          data-volume="${item.volume}"
+                          aria-label="Tăng số lượng"
+                        >
+                          <i data-lucide="plus" style="width: 12px; height: 12px;"></i>
+                        </button>
+                      </div>
+
+                      <span class="cart-item-price">${formatPrice(unitPrice * item.qty)}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      // Render khu vực tổng kết tiền tệ
+      footerEl.style.display = "block";
+      footerEl.innerHTML = `
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <span>${formatPrice(totals.subtotal)}</span>
+        </div>
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <span class="${totals.isFreeShip ? "free-tag" : ""}">
+            ${totals.isFreeShip ? "Miễn phí" : formatPrice(totals.shippingFee)}
+          </span>
+        </div>
+        <div class="summary-row total">
+          <span>Tổng cộng</span>
+          <span style="color: var(--color-accent);">${formatPrice(totals.grandTotal)}</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">
+          Tiến hành đặt hàng
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+      `;
+
+      document.getElementById("proceedCheckoutBtn").addEventListener("click", () => {
+        state.drawerStep = "checkout";
+        renderCartDrawer();
+      });
+
+      refreshIcons();
+    }
+
+    /* ========================================================================
+       KHỐI 6: THÔNG BÁO TOAST (TOAST NOTIFICATION)
+       ======================================================================== */
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `
+        <i data-lucide="check-circle-2"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      refreshIcons();
+
+      // Kích hoạt hiệu ứng trượt vào
+      requestAnimationFrame(() => {
+        toast.classList.add("show");
+      });
+
+      // Tự động ẩn sau 2.8 giây
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 320);
+      }, 2800);
+    }
+
+    /* ========================================================================
+       KHỐI 7: XỬ LÝ LOGIC GIỎ HÀNG, MODAL, BỘ LỌC & FORM (EVENT HANDLERS)
+       ======================================================================== */
+
+    /** Thêm sản phẩm vào giỏ hàng */
+    function addToCart(productId, volume = CONFIG.DEFAULT_VOLUME, qty = 1) {
+      const product = getProductById(productId);
+      if (!product) return;
+
+      const existing = state.cart.find(
+        (item) => item.productId === productId && item.volume === volume
+      );
+
+      if (existing) {
+        existing.qty = Math.min(20, existing.qty + qty);
+      } else {
+        state.cart.push({ productId, volume, qty });
+      }
+
+      saveCartToStorage();
+      updateCartBadge(true);
+      showToast(`Đã thêm ${product.name} (${volume}) vào giỏ hàng`);
+
+      // Nếu drawer đang mở thì cập nhật luôn
+      if (document.getElementById("cartDrawer").classList.contains("open")) {
+        state.drawerStep = "cart";
+        renderCartDrawer();
+      }
+    }
+
+    /** Cập nhật số lượng hoặc xóa sản phẩm trong giỏ */
+    function updateCartItem(productId, volume, action) {
+      const idx = state.cart.findIndex(
+        (item) => item.productId === productId && item.volume === volume
+      );
+      if (idx === -1) return;
+
+      if (action === "inc") {
+        state.cart[idx].qty = Math.min(20, state.cart[idx].qty + 1);
+      } else if (action === "dec") {
+        if (state.cart[idx].qty > 1) {
+          state.cart[idx].qty -= 1;
+        } else {
+          state.cart.splice(idx, 1);
+        }
+      } else if (action === "remove") {
+        state.cart.splice(idx, 1);
+      }
+
+      saveCartToStorage();
+      renderCartDrawer();
+    }
+
+    /** Mở Modal Chi tiết sản phẩm */
+    function openProductModal(productId) {
+      const product = getProductById(productId);
+      if (!product) return;
+
+      state.activeModalProductId = productId;
+      state.modalSelectedVolume = CONFIG.DEFAULT_VOLUME;
+      state.modalQty = 1;
+      renderProductModal();
+
+      document.getElementById("productModalBackdrop").classList.add("open");
+      document.body.classList.add("no-scroll");
+    }
+
+    /** Đóng Modal Chi tiết sản phẩm */
+    function closeProductModal() {
+      document.getElementById("productModalBackdrop").classList.remove("open");
+      if (!document.getElementById("cartDrawer").classList.contains("open")) {
+        document.body.classList.remove("no-scroll");
+      }
+    }
+
+    /** Mở Modal Chính sách ở Footer */
+    function openPolicyModal(policyKey) {
+      const policy = POLICY_CONTENT[policyKey];
+      if (!policy) return;
+
+      document.getElementById("policyModalBody").innerHTML = `
+        <h3 class="policy-title" id="policyModalTitle">${policy.title}</h3>
+        <div class="policy-content">${policy.html}</div>
+      `;
+      document.getElementById("policyModalBackdrop").classList.add("open");
+      document.body.classList.add("no-scroll");
+    }
+
+    /** Đóng Modal Chính sách */
+    function closePolicyModal() {
+      document.getElementById("policyModalBackdrop").classList.remove("open");
+      if (!document.getElementById("cartDrawer").classList.contains("open")) {
+        document.body.classList.remove("no-scroll");
+      }
+    }
+
+    /** Mở Giỏ hàng Drawer */
+    function openCartDrawer() {
+      if (state.drawerStep === "success") {
+        state.drawerStep = "cart";
+      }
+      renderCartDrawer();
+      document.getElementById("cartDrawerBackdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+      document.body.classList.add("no-scroll");
+    }
+
+    /** Đóng Giỏ hàng Drawer */
+    function closeCartDrawer() {
+      document.getElementById("cartDrawerBackdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.body.classList.remove("no-scroll");
+    }
+
+    /** Xử lý kiểm tra hợp lệ và gửi Form Đặt hàng giả lập */
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const addressInput = document.getElementById("customerAddress");
+
+      const errName = document.getElementById("errName");
+      const errPhone = document.getElementById("errPhone");
+      const errAddress = document.getElementById("errAddress");
+
+      const fullName = nameInput.value.trim();
+      const phone = phoneInput.value.replace(/\s+/g, "").trim();
+      const address = addressInput.value.trim();
+      const paymentRadio = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentRadio ? paymentRadio.value : "cod";
+
+      // Kiểm tra hợp lệ cơ bản
+      const isNameValid = fullName.length >= 2;
+      const isPhoneValid = /^(0[35789])[0-9]{8}$/.test(phone);
+      const isAddressValid = address.length >= 8;
+
+      nameInput.classList.toggle("invalid", !isNameValid);
+      errName.classList.toggle("visible", !isNameValid);
+
+      phoneInput.classList.toggle("invalid", !isPhoneValid);
+      errPhone.classList.toggle("visible", !isPhoneValid);
+
+      addressInput.classList.toggle("invalid", !isAddressValid);
+      errAddress.classList.toggle("visible", !isAddressValid);
+
+      if (!isNameValid || !isPhoneValid || !isAddressValid) {
+        return;
+      }
+
+      const totals = calculateCartTotals();
+      state.lastOrder = {
+        orderCode: generateOrderCode(),
+        fullName,
+        phone,
+        address,
+        paymentLabel:
+          paymentMethod === "bank"
+            ? "Chuyển khoản ngân hàng"
+            : "Thanh toán khi nhận hàng (COD)",
+        totalQty: totals.totalQty,
+        grandTotal: totals.grandTotal,
+      };
+
+      // Tự động làm trống giỏ hàng & chuyển sang màn hình xác nhận
+      state.cart = [];
+      saveCartToStorage();
+      state.drawerStep = "success";
+      renderCartDrawer();
+      showToast(`Đặt hàng thành công! Mã đơn ${state.lastOrder.orderCode}`);
+    }
+
+    /** Đặt lại tất cả bộ lọc về mặc định */
+    function resetAllFilters() {
+      state.category = "Tất cả";
+      state.searchQuery = "";
+      state.sortBy = "popular";
+
+      document.getElementById("sortSelect").value = "popular";
+      syncSearchInputs("");
+      syncCategoryButtons();
+      renderProducts();
+    }
+
+    /** Đồng bộ giá trị thanh tìm kiếm giữa Desktop và Mobile */
+    function syncSearchInputs(value) {
+      const desktopInput = document.getElementById("desktopSearchInput");
+      const mobileInput = document.getElementById("mobileSearchInput");
+      const desktopClear = document.getElementById("desktopSearchClear");
+      const mobileClear = document.getElementById("mobileSearchClear");
+
+      if (desktopInput.value !== value) desktopInput.value = value;
+      if (mobileInput.value !== value) mobileInput.value = value;
+
+      const hasText = value.trim().length > 0;
+      desktopClear.classList.toggle("visible", hasText);
+      mobileClear.classList.toggle("visible", hasText);
+    }
+
+    /** Xử lý chọn danh mục (dùng chung cho Header, Mobile Menu và Catalog) */
+    function selectCategory(category, shouldScroll = false) {
+      state.category = category;
+      syncCategoryButtons();
+      renderProducts();
+
+      // Đóng menu mobile nếu đang mở
+      const mobileNav = document.getElementById("mobileDrawerNav");
+      const toggleBtn = document.getElementById("mobileMenuToggle");
+      if (mobileNav.classList.contains("open")) {
+        mobileNav.classList.remove("open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+
+      if (shouldScroll) {
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    /* ========================================================================
+       KHỐI 8: KHỞI TẠO ỨNG DỤNG & GẮN SỰ KIỆN (APP INITIALIZATION)
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Nạp giỏ hàng đã lưu và render giao diện ban đầu
+      loadCartFromStorage();
+      renderProducts();
+      updateCartBadge(false);
+      refreshIcons();
+
+      // 2. Hiệu ứng bóng đổ nhẹ cho Header khi cuộn trang
+      const header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 12);
+      });
+
+      // 3. Sự kiện nút lọc danh mục trên Header & Mobile Menu (cuộn mượt xuống sản phẩm)
+      document.querySelectorAll(".nav-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectCategory(btn.dataset.category, true);
+        });
+      });
+
+      // 4. Sự kiện nút lọc danh mục ngay tại khu vực Sản phẩm
+      document.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectCategory(btn.dataset.category, false);
+        });
+      });
+
+      // 5. Nút "Khám phá dòng Niche" trên Hero Banner
+      document.getElementById("heroExploreNicheBtn").addEventListener("click", () => {
+        selectCategory("Niche", true);
+      });
+
+      // 6. Sự kiện tìm kiếm trực tiếp (Desktop & Mobile)
+      const handleSearchInput = (e) => {
+        const val = e.target.value;
+        state.searchQuery = val;
+        syncSearchInputs(val);
+        renderProducts();
+      };
+
+      document
+        .getElementById("desktopSearchInput")
+        .addEventListener("input", handleSearchInput);
+      document
+        .getElementById("mobileSearchInput")
+        .addEventListener("input", handleSearchInput);
+
+      const handleSearchClear = () => {
+        state.searchQuery = "";
+        syncSearchInputs("");
+        renderProducts();
+      };
+
+      document
+        .getElementById("desktopSearchClear")
+        .addEventListener("click", handleSearchClear);
+      document
+        .getElementById("mobileSearchClear")
+        .addEventListener("click", handleSearchClear);
+
+      // 7. Sự kiện sắp xếp sản phẩm & đặt lại bộ lọc
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      document
+        .getElementById("resetFiltersBtn")
+        .addEventListener("click", resetAllFilters);
+
+      // 8. Event Delegation cho Product Grid (Xem chi tiết & Thêm nhanh vào giỏ)
+      document.getElementById("productGrid").addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-action]");
+        if (!trigger) return;
+
+        const action = trigger.dataset.action;
+        const productId = trigger.dataset.id;
+
+        if (action === "open-detail") {
+          openProductModal(productId);
+        } else if (action === "quick-add") {
+          addToCart(productId, CONFIG.DEFAULT_VOLUME, 1);
+        }
+      });
+
+      // 9. Event Delegation cho Cart Drawer (Tăng, giảm, xóa sản phẩm)
+      document.getElementById("cartDrawerBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cart-action]");
+        if (!btn) return;
+        updateCartItem(btn.dataset.id, btn.dataset.volume, btn.dataset.cartAction);
+      });
+
+      // 10. Đóng / Mở Giỏ hàng Drawer
+      document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+      document
+        .getElementById("closeCartDrawerBtn")
+        .addEventListener("click", closeCartDrawer);
+      document
+        .getElementById("cartDrawerBackdrop")
+        .addEventListener("click", closeCartDrawer);
+
+      // 11. Đóng Modal Chi tiết sản phẩm (nút X & click backdrop)
+      document
+        .getElementById("closeProductModalBtn")
+        .addEventListener("click", closeProductModal);
+      document
+        .getElementById("productModalBackdrop")
+        .addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) closeProductModal();
+        });
+
+      // 12. Mở / Đóng Modal Chính sách ở Footer
+      document.querySelectorAll("[data-policy]").forEach((btn) => {
+        btn.addEventListener("click", () => openPolicyModal(btn.dataset.policy));
+      });
+      document
+        .getElementById("closePolicyModalBtn")
+        .addEventListener("click", closePolicyModal);
+      document
+        .getElementById("policyModalBackdrop")
+        .addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) closePolicyModal();
+        });
+
+      // 13. Nút đóng mở Menu trên Mobile
+      const mobileToggle = document.getElementById("mobileMenuToggle");
+      const mobileNav = document.getElementById("mobileDrawerNav");
+      mobileToggle.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // 14. Đóng tất cả Modal / Drawer bằng phím ESC
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProductModal();
+          closePolicyModal();
+          closeCartDrawer();
+        }
+      });
+
+      // 15. Xử lý Form đăng ký nhận bản tin (Newsletter)
+      const newsletterForm = document.getElementById("newsletterForm");
+      const newsletterEmail = document.getElementById("newsletterEmail");
+      const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = newsletterEmail.value.trim();
+        const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!isEmailValid) {
+          newsletterFeedback.textContent = "Vui lòng nhập địa chỉ email hợp lệ.";
+          newsletterFeedback.className = "newsletter-feedback error";
+          newsletterEmail.focus();
+          return;
+        }
+
+        newsletterFeedback.textContent =
+          "Đăng ký thành công! Mã ưu đãi 10% đã được gửi tới email của bạn.";
+        newsletterFeedback.className = "newsletter-feedback success";
+        newsletterEmail.value = "";
+        showToast("Đăng ký nhận bản tin VERDURE PARFUMS thành công");
+      });
+    });
+  </script>
+</body>
+</html>
